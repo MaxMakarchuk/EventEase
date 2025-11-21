@@ -1,0 +1,76 @@
+﻿<h3>Register for Event</h3>
+
+<EditForm Model="@registrationModel" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <InputText id="name" class="form-control" @bind-Value="registrationModel.Name" />
+    </div>
+
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <InputText id="email" class="form-control" @bind-Value="registrationModel.Email" type="email" />
+    </div>
+
+    <div class="mb-3">
+        <label for="phone" class="form-label">Phone</label>
+        <InputText id="phone" class="form-control" @bind-Value="registrationModel.Phone" />
+    </div>
+
+    <div class="mb-3">
+        <label for="event" class="form-label">Event</label>
+        <InputSelect id="event" class="form-control" @bind-Value="registrationModel.EventId">
+            <option value="">-- Select an Event --</option>
+            @foreach (var eventItem in events)
+            {
+                <option value="@eventItem.Id">@eventItem.Name</option>
+            }
+        </InputSelect>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Register</button>
+</EditForm>
+
+@code {
+    private RegistrationModel registrationModel = new RegistrationModel();
+    private List<Event> events = new List<Event>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Simulate fetching events from an API or service
+        events = await FetchEventsAsync();
+    }
+
+    private async Task<List<Event>> FetchEventsAsync()
+    {
+        // Replace with actual data fetching logic
+        return new List<Event>
+        {
+            new Event { Id = 1, Name = "Event 1" },
+            new Event { Id = 2, Name = "Event 2" },
+            new Event { Id = 3, Name = "Event 3" }
+        };
+    }
+
+    private void HandleValidSubmit()
+    {
+        // Handle form submission logic
+        Console.WriteLine($"Registered: {registrationModel.Name}, {registrationModel.Email}, {registrationModel.Phone}, Event ID: {registrationModel.EventId}");
+    }
+
+    private class RegistrationModel
+    {
+        public string Name { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string Phone { get; set; } = string.Empty;
+        public int? EventId { get; set; }
+    }
+
+    private class Event
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+    }
+}

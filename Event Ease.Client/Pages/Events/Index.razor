@@ -1,0 +1,48 @@
+﻿@page "/events"
+@inject HttpClient Http
+@inject NavigationManager NavigationManager
+
+<h3>Events</h3>
+
+@if (events == null)
+{
+    <p>Loading events...</p>
+}
+else if (!events.Any())
+{
+    <p>No events available.</p>
+}
+else
+{
+    <ul>
+        @foreach (var eventItem in events)
+        {
+            <li>
+                <h4>@eventItem.Name</h4>
+                <p>@eventItem.Description</p>
+                <button @onclick="() => RegisterToEvent(eventItem.Id)">Register to the event</button>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    private List<Event> events;
+
+    protected override async Task OnInitializedAsync()
+    {
+        events = await Http.GetFromJsonAsync<List<Event>>("api/events");
+    }
+
+    private void RegisterToEvent(int eventId)
+    {
+        NavigationManager.NavigateTo($"/register/{eventId}");
+    }
+
+    private class Event
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public string Description { get; set; }
+    }
+}

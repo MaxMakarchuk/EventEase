@@ -1,0 +1,7 @@
+C:\Users\MAX-PC\source\repos\Event Ease\Event Ease.Client\obj\Debug\net8.0\Event Ease.Client.csproj.AssemblyReference.cache
+C:\Users\MAX-PC\source\repos\Event Ease\Event Ease.Client\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\MAX-PC\source\repos\Event Ease\Event Ease.Client\obj\Debug\net8.0\Event Ease.Client.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\MAX-PC\source\repos\Event Ease\Event Ease.Client\obj\Debug\net8.0\Event Ease.Client.AssemblyInfoInputs.cache
+C:\Users\MAX-PC\source\repos\Event Ease\Event Ease.Client\obj\Debug\net8.0\Event Ease.Client.AssemblyInfo.cs
+C:\Users\MAX-PC\source\repos\Event Ease\Event Ease.Client\obj\Debug\net8.0\Event Ease.Client.csproj.CoreCompileInputs.cache
+C:\Users\MAX-PC\source\repos\Event Ease\Event Ease.Client\obj\Debug\net8.0\Event_Ease.Client.MvcApplicationPartsAssemblyInfo.cache

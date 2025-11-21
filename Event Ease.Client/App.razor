@@ -1,0 +1,13 @@
+﻿
+<!-- EventEase.Client/App.razor -->
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(Shared.MainLayout)" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="@typeof(Shared.MainLayout)">
+            <Pages.NotFound />
+        </LayoutView>
+    </NotFound>
+</Router>
+
